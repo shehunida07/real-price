@@ -1,0 +1,14 @@
+{
+  "name": "real-price",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compares instalment offers by their full cost and true yearly rate.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.66.1"
+  }
+}

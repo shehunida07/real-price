@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Real Price | What an instalment offer really costs</title>
+<meta name="description" content="Compare two instalment offers. See the full amount you pay, the extra cost and the true yearly rate, even when the offer says 0% interest.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12l6 7v21H4V9z' fill='%23b8124f'/%3E%3Ccircle cx='16' cy='10' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>The Real Price</h1>
+    <p>"0% interest" can still cost you money. Put in the numbers from two offers and see what each one really costs.</p>
+  </header>
+  <form id="offers" onsubmit="return false">
+    <div class="price">
+      <label for="price">Price if you pay in cash today</label>
+      <input id="price" type="number" min="0" step="any" inputmode="decimal" value="600">
+      <label for="currency" class="hidden">Currency</label>
+      <select id="currency"><option>€</option><option>lek</option><option>$</option><option>£</option></select>
+    </div>
+    <div class="answer" aria-live="polite">
+      <p id="verdict"></p>
+      <p id="why"></p>
+    </div>
+    <section class="offer" aria-labelledby="aname">
+      <h2 id="aname">Offer A</h2>
+      <div class="fields">
+        <div><label for="apayment">Monthly payment</label><input id="apayment" type="number" min="0" step="any" inputmode="decimal" value="100"></div>
+        <div><label for="amonths">Number of months</label><input id="amonths" type="number" min="1" max="120" step="1" inputmode="numeric" value="6"></div>
+        <div><label for="adeposit">Paid at the start</label><input id="adeposit" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+        <div><label for="afee">One-time fee</label><input id="afee" type="number" min="0" step="any" inputmode="decimal" value="30"></div>
+        <div><label for="amonthlyFee">Fee every month</label><input id="amonthlyFee" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+      </div>
+      <div id="aresult" class="result">
+        <p id="aproblem" class="problem"></p>
+        <dl>
+          <div class="total"><dt>You really pay</dt><dd id="atotal"></dd></div>
+          <div><dt>Extra, above the price</dt><dd id="aextra"></dd></div>
+          <div><dt>True yearly rate</dt><dd id="arate"></dd></div>
+        </dl>
+        <div class="bar" aria-hidden="true"><i id="apriceBar"></i><i id="aextraBar" class="extra"></i></div>
+        <p id="asave" class="save"></p>
+      </div>
+    </section>
+    <section class="offer" aria-labelledby="bname">
+      <h2 id="bname">Offer B</h2>
+      <div class="fields">
+        <div><label for="bpayment">Monthly payment</label><input id="bpayment" type="number" min="0" step="any" inputmode="decimal" value="30"></div>
+        <div><label for="bmonths">Number of months</label><input id="bmonths" type="number" min="1" max="120" step="1" inputmode="numeric" value="24"></div>
+        <div><label for="bdeposit">Paid at the start</label><input id="bdeposit" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+        <div><label for="bfee">One-time fee</label><input id="bfee" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+        <div><label for="bmonthlyFee">Fee every month</label><input id="bmonthlyFee" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+      </div>
+      <div id="bresult" class="result">
+        <p id="bproblem" class="problem"></p>
+        <dl>
+          <div class="total"><dt>You really pay</dt><dd id="btotal"></dd></div>
+          <div><dt>Extra, above the price</dt><dd id="bextra"></dd></div>
+          <div><dt>True yearly rate</dt><dd id="brate"></dd></div>
+        </dl>
+        <div class="bar" aria-hidden="true"><i id="bpriceBar"></i><i id="bextraBar" class="extra"></i></div>
+        <p id="bsave" class="save"></p>
+      </div>
+    </section>
+  </form>
+  <p class="share"><button type="button" id="share">Copy a link to this comparison</button> <span id="shared" role="status"></span></p>
+
+  <section class="notes">
+    <div>
+      <h2>Why "0% interest" can cost money</h2>
+      <p>A fee is a cost of borrowing, whatever it is called. Offer A starts as an example: no interest, but a €30 fee on a €600 phone you repay in six months. That is the same as borrowing at close to 20% a year.</p>
+      <p>The offers shown first are invented examples, not real shops.</p>
+    </div>
+    <div>
+      <h2>How the rate is calculated</h2>
+      <p>It is the yearly rate at which all your later payments are worth exactly what you received at the start. Fees count as part of the cost. This lets you compare offers of different lengths.</p>
+      <p>It assumes equal months and payments on time. Insurance and late charges are not included unless you add them as fees. This is a calculator, not financial advice.</p>
+    </div>
+  </section>
+</main>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

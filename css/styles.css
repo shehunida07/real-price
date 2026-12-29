@@ -1,0 +1,52 @@
+@font-face { font-family: Bricolage; src: url("../fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root { --ink: #231320; --mute: #66505f; --wall: #e9e4ea; --tag: #b8124f; --line: #d9ced6; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.55 Bricolage, system-ui, sans-serif; }
+main { width: min(100% - 2.5rem, 66rem); margin: 0 auto; padding-block: 2.5rem 4rem; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(2.8rem, 1.6rem + 5vw, 5.4rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; }
+h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+header p { margin-top: 1rem; max-width: 34em; font-size: 1.2rem; }
+:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+input, select { min-height: 2.9rem; border: 1px solid #8d7485; border-radius: 8px; background: #fff; color: inherit; font: 600 1.1rem Bricolage, sans-serif; padding: 0 0.8rem; font-variant-numeric: tabular-nums; }
+.price { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; }
+.price > label { font-size: 1.15rem; }
+#price { width: 9rem; }
+.answer { grid-column: 1 / -1; min-height: 8rem; }
+#verdict { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.7rem); font-weight: 800; line-height: 1; letter-spacing: -0.035em; color: var(--tag); text-wrap: balance; }
+#why { margin-top: 0.8rem; font-size: 1.15rem; max-width: 42em; }
+
+/* Each offer is a shop tag: cut corners and a punched hole. */
+.offer { position: relative; background: #fff; padding: 4rem 1.75rem 1.75rem; clip-path: polygon(3.5rem 0, calc(100% - 3.5rem) 0, 100% 3.5rem, 100% 100%, 0 100%, 0 3.5rem); }
+.offer::before { content: ""; position: absolute; top: 1.25rem; left: 50%; width: 1.4rem; height: 1.4rem; margin-left: -0.7rem; border-radius: 50%; background: var(--wall); box-shadow: 0 0 0 4px var(--tag); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; margin-top: 1rem; }
+.fields input { width: 100%; }
+.fields label { display: block; margin-bottom: 0.2rem; }
+.result { margin-top: 1.5rem; border-top: 2px dashed #a58f9d; padding-top: 0.75rem; }
+dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.35rem 0; }
+dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.total dt { font-size: 1.2rem; font-weight: 700; }
+.total dd { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.1rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.bar { display: flex; height: 1.3rem; margin-top: 0.75rem; border-radius: 4px; overflow: hidden; background: #f3eef2; }
+.bar i { background: var(--ink); }
+.bar .extra { background: var(--tag); }
+.save { margin-top: 1rem; color: var(--mute); }
+.problem { display: none; font-weight: 700; color: var(--tag); }
+.has-problem .problem { display: block; }
+.has-problem > :not(.problem) { display: none; }
+
+.share { margin-top: 1.5rem; }
+button { min-height: 2.9rem; padding: 0.4rem 1.25rem; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: 700 1.05rem Bricolage, sans-serif; cursor: pointer; }
+.share span { margin-left: 0.5rem; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 4rem; }
+.notes p { margin-top: 0.75rem; }
+
+@media (max-width: 720px) {
+  form, .notes { grid-template-columns: minmax(0, 1fr); }
+  .offer { padding-inline: 1.25rem; }
+}
+@media (max-width: 400px) { .fields { grid-template-columns: minmax(0, 1fr); } }
