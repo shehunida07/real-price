@@ -59,11 +59,9 @@ npx playwright install chromium
 npm test
 ```
 
-## How it was made
+## Font
 
-The concept, design and code were developed with AI assistance (Claude).
-
-Font: Bricolage Grotesque, under the SIL Open Font License. The licence is in `fonts/`.
+Bricolage Grotesque, under the SIL Open Font License. The licence is in `fonts/`.
 
 ---
 
